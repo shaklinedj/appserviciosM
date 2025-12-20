@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.role == 'admin';
+    }
+
+    function isProfessional() {
+      return request.auth != null && request.auth.token.role == 'professional';
+    }
+
+    function isClient() {
+      return request.auth != null && request.auth.token.role == 'client';
+    }
+
+    function isActiveStatus(data) {
+      return data.status == 'active';
+    }
+
+    match /services/{serviceId} {
+      allow read: if isAdmin()
+        || (isProfessional() && request.auth.uid == resource.data.professionalId)
+        || (isClient() && request.auth.uid == resource.data.clientId);
+      allow write: if isAdmin();
+    }
+
+    match /services/{serviceId}/tracking/{docId} {
+      allow read: if isAdmin()
+        || (isProfessional() && request.auth.uid == resource.data.professionalId)
+        || (isClient() && request.auth.uid == resource.data.clientId && isActiveStatus(resource.data));
+      allow write: if isAdmin()
+        || (isProfessional() && request.auth.uid == resource.data.professionalId);
+    }
+
+    match /finances/{docId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
