@@ -1,0 +1,9 @@
+{
+  "name": "Servicios M",
+  "short_name": "ServiciosM",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#7e57c2",
+  "description": "Panel web de administración para servicios mujer a mujer."
+}
