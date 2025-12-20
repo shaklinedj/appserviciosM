@@ -1,0 +1,29 @@
+name: appserviciosM
+repository: https://github.com/shaklinedj/appserviciosM
+
+packages:
+  - packages/**
+  - packages/shared/**
+
+command:
+  bootstrap:
+    environment:
+      sdk: ">=3.0.0 <4.0.0"
+      flutter: ">=3.10.0"
+    
+scripts:
+  analyze:
+    run: melos exec -- dart analyze .
+    description: Run Dart analyzer in all packages.
+
+  format:
+    run: melos exec -- dart format .
+    description: Format all packages.
+
+  test:
+    run: melos exec -- flutter test
+    description: Run all Flutter tests.
+    
+  clean:
+    run: melos exec -- flutter clean
+    description: Clean all packages.
